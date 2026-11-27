@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B6E77">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Sapa</title>
+<style>
+:root{--bg:#F2F5F4;--sf:#FFFFFF;--ink:#14262B;--mute:#5C6E73;--line:#D9E2E0;--brand:#0B6E77;--on:#FFFFFF;--acc:#F5B83D;--ok:#16A34A;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1A1D;--sf:#172528;--ink:#E8F0EF;--mute:#93A8AB;--line:#263A3E;--brand:#3CB4BE;--on:#062226;--ok:#22C55E;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1{margin:0;letter-spacing:-.01em}
+#app{max-width:520px;height:100%;margin:0 auto;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{padding:14px 18px 8px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.top h1{font-size:26px;font-weight:800}.top p{margin:2px 0 0;color:var(--mute);font-size:13px}
+.chips{display:flex;gap:6px;padding:0 14px 6px}
+.chip{border:1px solid var(--line);background:var(--sf);color:var(--mute);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:600}
+.chip.on{background:var(--brand);color:var(--on);border-color:var(--brand)}
+.body{flex:1;overflow-y:auto;padding:4px 14px 14px}
+.row{display:flex;gap:12px;align-items:center;background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:12px;margin:8px 0;width:100%;text-align:left;transition:transform .08s}
+.row:active{transform:scale(.99)}
+.av-wrap{position:relative;flex:none}
+.av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:19px;color:#fff}
+.dot{position:absolute;right:1px;bottom:1px;width:12px;height:12px;border-radius:50%;background:var(--ok);border:2px solid var(--sf)}
+.meta{flex:1;min-width:0}.meta b{display:block;font-size:15px}
+.meta span{display:block;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub-meta{font-size:12px;color:var(--mute);margin-top:2px}
+.wave{flex:none;background:rgba(11,110,119,.12);color:var(--brand);border:1px solid rgba(11,110,119,.3);border-radius:99px;padding:7px 12px;font-size:13px;font-weight:700}
+.pill{flex:none;background:var(--brand);color:var(--on);border:0;border-radius:99px;padding:9px 18px;font-weight:700}
+.tabs{display:flex;border-top:1px solid var(--line);background:var(--sf)}
+.tabs button{flex:1;border:0;background:none;padding:9px 0 10px;color:var(--mute);font-weight:600;font-size:12px;border-top:3px solid transparent;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+.tabs button .ico{font-size:18px;line-height:1.1}
+.tabs button[aria-current="true"]{color:var(--brand);border-top-color:var(--brand)}
+.badge{position:absolute;top:7px;right:26%;width:9px;height:9px;border-radius:50%;background:#E11D48}
+.note{background:var(--sf);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;color:var(--mute);font-size:13px;margin:8px 0}
+.empty{text-align:center;color:var(--mute);padding:48px 20px;font-size:14px}
+.chat-h{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--sf);border-bottom:1px solid var(--line)}
+.back{border:0;background:none;font-size:22px;padding:4px 8px}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.b{max-width:78%;padding:9px 13px;border-radius:18px;overflow-wrap:anywhere;font-size:15px}
+.b time{display:block;font-size:11px;opacity:.7;margin-top:3px;text-align:right}
+.me{align-self:flex-end;background:var(--brand);color:var(--on);border-bottom-right-radius:4px}
+.th{align-self:flex-start;background:var(--sf);border:1px solid var(--line);border-bottom-left-radius:4px}
+.send{display:flex;gap:8px;padding:10px;background:var(--sf);border-top:1px solid var(--line)}
+.send input{flex:1;border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:11px 16px;min-width:0}
+.pcard{display:flex;align-items:center;gap:14px;background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:14px;margin:6px 0 12px}
+.form{padding:28px 20px;display:flex;flex-direction:column;gap:14px;justify-content:center;flex:1}
+.form h1{font-size:40px;font-weight:800;line-height:1.05}
+.form label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+.form label.ck{flex-direction:row;align-items:center;gap:10px;font-weight:400}
+.form input,.form textarea{border:1px solid var(--line);background:var(--sf);border-radius:12px;padding:12px;font-weight:400}
+.form input[type=checkbox]{width:20px;height:20px;padding:0}
+.big{background:var(--brand);color:var(--on);border:0;border-radius:12px;padding:14px;font-weight:700}
+.ghost{background:none;border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--mute)}
+.sm{padding:6px 10px;font-size:12px;border-radius:10px}
+</style>
+</head>
+<body>
+<div id="app"><div class="empty">Memuat…</div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
+<script>
+var SB_URL="https://hqcujdmtxantkspwjkak.supabase.co",SB_KEY="sb_publishable_5bj_O0E3MAcUJp1tuqfBJQ_RTFIAL_X";
+var app=document.getElementById("app"),sb=null,me=null,MP=null,P={},BL={},M=[],subbed=false,S={tab:"near",open:null,err:"",step:"email",mode:"in",email:"",onlyOn:false,unread:false};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function hue(s){var h=0;s=String(s);for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)%360}
+function isOn(t){return t&&(Date.now()-Date.parse(t))<300000}
+function av(n,id,t){return '<div class="av-wrap"><div class="av" style="background:hsl('+hue(id)+' 45% 38%)">'+esc((n||"?").charAt(0).toUpperCase())+'</div>'+(isOn(t)?'<span class="dot" title="Online"></span>':'')+'</div>'}
+function ago(t){if(!t)return"baru bergabung";var m=Math.round((Date.now()-Date.parse(t))/60000);return m<5?"Online":m<60?m+" mnt lalu":m<1440?Math.round(m/60)+" jam lalu":Math.round(m/1440)+" hr lalu"}
+function jam(t){if(!t)return"";var d=new Date(t);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
+function dist(a,b){if(!a||!b||a.lat==null||b.lat==null)return null;var r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lng-a.lng)*r,x=Math.pow(Math.sin(dl/2),2)+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.pow(Math.sin(dn/2),2);return 12742*Math.asin(Math.sqrt(x))}
+function fk(d){return d==null?"lokasi belum aktif":d<1.5?"≤ 1 km":d.toFixed(1).replace(".",",")+" km"}
+function getLoc(){return new Promise(function(ok){if(!navigator.geolocation)return ok(null);var done=false,tm=setTimeout(function(){if(!done){done=true;ok(null)}},7000);navigator.geolocation.getCurrentPosition(function(p){if(done)return;done=true;clearTimeout(tm);ok({lat:Math.round(p.coords.latitude*100)/100,lng:Math.round(p.coords.longitude*100)/100})},function(){if(done)return;done=true;clearTimeout(tm);ok(null)},{timeout:6000})})}
+function say(e){S.err=e;render()}
+function other(x){return x.sender===me.id?x.recipient:x.sender}
+function convo(p){return M.filter(function(x){return other(x)===p})}
+
+async function boot(){
+  if(SB_URL.indexOf("ISI_")===0){app.innerHTML='<div class="empty">Isi SB_URL dan SB_KEY di index.html.</div>';return}
+  if(!window.supabase){app.innerHTML='<div class="empty">Pustaka Supabase gagal dimuat. Periksa koneksi internet.</div>';return}
+  sb=supabase.createClient(SB_URL,SB_KEY);
+  var r=await sb.auth.getSession();
+  if(r.data.session){me=r.data.session.user;await load()}else render();
+  sb.auth.onAuthStateChange(function(ev,ss){if(ev==="SIGNED_OUT"){me=null;MP=null;P={};M=[];subbed=false;render()}else if(ev==="SIGNED_IN"&&ss&&!me){me=ss.user;load()}});
+}
+async function load(){
+  var a=await sb.from("profiles").select("*").eq("id",me.id).maybeSingle();MP=a.data;
+  if(MP){sb.from("profiles").update({seen:new Date().toISOString()}).eq("id",me.id).then(function(){});await refresh();sub()}
+  render();
+}
+async function refresh(){
+  var r=await Promise.all([sb.from("profiles").select("*").limit(200),sb.from("blocks").select("blocked"),sb.from("messages").select("*").order("created",{ascending:false}).limit(500)]);
+  P={};(r[0].data||[]).forEach(function(x){P[x.id]=x});BL={};(r[1].data||[]).forEach(function(x){BL[x.blocked]=1});M=(r[2].data||[]).reverse();
+}
+function sub(){if(subbed)return;subbed=true;sb.channel("pesan").on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},function(e){addMsg(e.new)}).subscribe()}
+function addMsg(x){if(M.some(function(y){return y.id===x.id}))return;M.push(x);if(x.sender!==me.id&&S.open!==x.sender)S.unread=true;if(!P[other(x)])refresh().then(render);else render()}
+
+async function quickWave(id){
+  S.open=id;S.err="";
+  var r=await sb.from("messages").insert({recipient:id,body:"Hai! Salam kenal 👋"}).select().single();
+  if(!r.error&&r.data)addMsg(r.data);else render();
+}
+
+function render(){
+  if(!sb)return;
+  if(!me)return login();
+  if(!MP)return onboarding();
+  if(S.open)return chat();
+  var T={near:["Sekitar Anda","Temukan teman baru di dekatmu"],chats:["Obrolan","Percakapan pribadi Anda"],me:["Profil Saya","Kelola akun & lokasi Anda"]}[S.tab];
+  var h='<div class="top"><div><h1>'+T[0]+'</h1><p>'+T[1]+'</p></div>'+(S.tab==="near"?'<button class="ghost sm" id="refNear">Segarkan</button>':'')+'</div>';
+  if(S.tab==="near"){
+    h+='<div class="chips"><button class="chip '+(S.onlyOn?"":"on")+'" data-f="all">Semua</button><button class="chip '+(S.onlyOn?"on":"")+'" data-f="on">🟢 Online Saja</button></div>';
+  }
+  h+='<div class="body">';
+  if(S.err)h+='<div class="note" role="alert">'+esc(S.err)+'</div>';
+  if(S.tab==="near"){
+    var ids=Object.keys(P).filter(function(k){return k!==me.id&&!BL[k]&&(!S.onlyOn||isOn(P[k].seen))});
+    ids.sort(function(a,b){var x=dist(MP,P[a]),y=dist(MP,P[b]);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return x-y});
+    if(!ids.length)h+='<div class="empty">'+(S.onlyOn?'Belum ada yang sedang online saat ini.':'Belum ada orang lain. Bagikan tautan Sapa ke temanmu!')+'</div>';
+    ids.forEach(function(k){
+      var u=P[k];
+      h+='<button class="row" data-open="'+esc(k)+'">'+av(u.name,k,u.seen)+'<div class="meta"><b>'+esc(u.name)+'</b><span>'+esc(u.bio||"Belum ada bio")+'</span><div class="sub-meta">'+fk(dist(MP,u))+' • '+ago(u.seen)+'</div></div><span class="wave" role="button" tabindex="0" data-wave="'+esc(k)+'">👋 Sapa</span></button>';
+    });
+  }else if(S.tab==="chats"){
+    S.unread=false;
+    var seen={},list=[];
+    for(var i=M.length-1;i>=0;i--){var p=other(M[i]);if(seen[p]||BL[p])continue;seen[p]=1;list.push(M[i])}
+    if(!list.length)h+='<div class="empty">Belum ada obrolan. Buka tab Sekitar dan ketuk 👋 Sapa!</div>';
+    list.forEach(function(x){
+      var p=other(x),u=P[p]||{name:"Pengguna"};
+      h+='<button class="row" data-open="'+esc(p)+'">'+av(u.name,p,u.seen)+'<div class="meta"><b>'+esc(u.name)+'</b><span>'+(x.sender===me.id?"Anda: ":"")+esc(x.body)+'</span></div><div class="sub-meta">'+jam(x.created)+'</div></button>';
+    });
+  }else{
+    var locOk=MP.lat!=null&&MP.lng!=null;
+    h+='<div class="pcard">'+av(MP.name,me.id,new Date().toISOString())+'<div class="meta"><b>'+esc(MP.name)+'</b><span>'+esc(MP.bio||"Belum ada bio")+'</span><div class="sub-meta">'+(locOk?'📍 Lokasi GPS aktif':'⚠️ Lokasi GPS belum aktif')+'</div></div></div>';
+    h+='<form class="form" id="pf" style="padding:4px"><label>Nama panggilan<input name="n" maxlength="20" required value="'+esc(MP.name)+'"></label><label>Bio singkat<textarea name="b" rows="3" maxlength="80">'+esc(MP.bio)+'</textarea></label><button class="big">Simpan profil</button><button type="button" class="ghost" id="loc">📍 Perbarui lokasi GPS</button><button type="button" class="ghost" id="out">Keluar akun</button><button type="button" class="ghost" id="del">Hapus profil dan pesan saya</button></form>';
+  }
+  h+='</div><nav class="tabs">'+[["near","📍","Sekitar"],["chats","💬","Obrolan"],["me","👤","Profil"]].map(function(t){
+    return '<button data-tab="'+t[0]+'" aria-current="'+(S.tab===t[0])+'"><span class="ico">'+t[1]+'</span>'+t[2]+(t[0]==="chats"&&S.unread?'<span class="badge"></span>':'')+'</button>';
+  }).join("")+'</nav>';
+  app.innerHTML=h;
+
+  app.querySelectorAll("[data-tab]").forEach(function(b){b.onclick=function(){S.tab=b.dataset.tab;S.err="";if(S.tab==="near")refresh().then(render);else render()}});
+  app.querySelectorAll("[data-f]").forEach(function(b){b.onclick=function(){S.onlyOn=(b.dataset.f==="on");render()}});
+  var rf=document.getElementById("refNear");
+  if(rf)rf.onclick=async function(){this.textContent="Memuat…";await refresh();render()};
+  app.querySelectorAll("[data-wave]").forEach(function(b){b.onclick=function(e){e.stopPropagation();quickWave(b.dataset.wave)}});
+  app.querySelectorAll("[data-open]").forEach(function(b){b.onclick=function(){S.open=b.dataset.open;S.err="";render()}});
+
+  var pf=document.getElementById("pf");
+  if(pf){
+    pf.onsubmit=async function(e){e.preventDefault();var r=await sb.from("profiles").update({name:pf.n.value.trim()||MP.name,bio:pf.b.value.trim()}).eq("id",me.id).select().single();if(r.error)return say("Gagal menyimpan profil.");MP=r.data;P[me.id]=MP;S.err="Profil berhasil disimpan.";render()};
+    document.getElementById("loc").onclick=async function(){this.textContent="Mengambil lokasi…";var l=await getLoc();if(!l)return say("Lokasi tidak bisa diakses. Izinkan akses lokasi di peramban.");var r=await sb.from("profiles").update(l).eq("id",me.id).select().single();if(r.error)return say("Gagal menyimpan lokasi.");MP=r.data;S.err="Lokasi GPS berhasil diperbarui.";render()};
+    document.getElementById("out").onclick=function(){sb.auth.signOut()};
+    document.getElementById("del").onclick=async function(){if(!confirm("Hapus profil dan semua pesan yang Anda kirim?"))return;await sb.from("messages").delete().eq("sender",me.id);await sb.from("profiles").delete().eq("id",me.id);sb.auth.signOut()};
+  }
+}
+function login(){
+  var up=S.mode==="up";
+  app.innerHTML='<form class="form" id="lg"><h1>Sapa</h1><p style="margin:0;color:var(--mute)">'+(up?"Buat akun baru dengan email dan kata sandi.":"Masuk dengan email dan kata sandi Anda.")+'</p>'+(S.err?'<div class="note" role="alert">'+esc(S.err)+'</div>':'')+'<label>Email<input name="e" type="email" required autocomplete="email" value="'+esc(S.email)+'"></label><label>Kata sandi<input name="p" type="password" required minlength="8" autocomplete="'+(up?"new-password":"current-password")+'"></label>'+(up?'<label>Ulangi kata sandi<input name="p2" type="password" required minlength="8" autocomplete="new-password"></label><p style="margin:0;color:var(--mute);font-size:13px">Minimal 8 karakter.</p>':'')+'<button class="big" id="go">'+(up?"Daftar":"Masuk")+'</button><button type="button" class="ghost" id="sw">'+(up?"Sudah punya akun? Masuk":"Belum punya akun? Daftar")+'</button></form>';
+  var f=document.getElementById("lg");
+  document.getElementById("sw").onclick=function(){S.mode=up?"in":"up";S.err="";S.email=f.e.value.trim();login()};
+  f.onsubmit=async function(e){
+    e.preventDefault();
+    var go=document.getElementById("go"),pw=f.p.value;
+    S.email=f.e.value.trim();
+    if(up&&pw!==f.p2.value){S.err="Kata sandi tidak sama.";return login()}
+    go.disabled=true;go.textContent="Memproses…";S.err="";
+    var r=up?await sb.auth.signUp({email:S.email,password:pw}):await sb.auth.signInWithPassword({email:S.email,password:pw});
+    if(r.error){
+      var m=String(r.error.message||"");
+      S.err=/invalid login/i.test(m)?"Email atau kata sandi salah.":/already registered/i.test(m)?"Email ini sudah terdaftar. Silakan masuk.":/at least|weak|short/i.test(m)?"Kata sandi terlalu lemah. Gunakan minimal 8 karakter.":/rate limit|too many/i.test(m)?"Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.":/not confirmed/i.test(m)?"Email belum dikonfirmasi. Matikan Confirm email di pengaturan Supabase.":"Gagal masuk. Coba lagi.";
+      return login();
+    }
+    if(!r.data.session){S.mode="in";S.err="Akun dibuat, tetapi Supabase masih meminta konfirmasi email. Matikan Confirm email di pengaturan Supabase, lalu masuk.";return login()}
+    if(!me){me=r.data.session.user;await load()}
+  };
+}
+function onboarding(){
+  app.innerHTML='<form class="form" id="ob"><h1>Buat profil</h1>'+(S.err?'<div class="note" role="alert">'+esc(S.err)+'</div>':'')+'<label>Nama panggilan<input name="n" maxlength="20" required autocomplete="nickname"></label><label>Bio singkat<textarea name="b" rows="3" maxlength="80" placeholder="Contoh: suka kopi dan musik"></textarea></label><label class="ck"><input type="checkbox" name="a" required> Saya berusia 18 tahun atau lebih</label><p style="margin:0;color:var(--mute);font-size:13px">Lokasi Anda akan diminta dan disimpan dibulatkan sekitar 1 km.</p><button class="big" id="go">Mulai ngobrol</button></form>';
+  var f=document.getElementById("ob");
+  f.onsubmit=async function(e){e.preventDefault();var go=document.getElementById("go");go.disabled=true;go.textContent="Menyimpan…";var l=await getLoc()||{lat:null,lng:null};
+    var r=await sb.from("profiles").insert({id:me.id,name:f.n.value.trim(),bio:f.b.value.trim(),lat:l.lat,lng:l.lng,adult:true}).select().single();
+    if(r.error){S.err="Profil gagal disimpan. Coba lagi.";return onboarding()}
+    MP=r.data;S.err="";await refresh();sub();render()};
+}
+function chat(){
+  var id=S.open,u=P[id]||{name:"Pengguna"},m=convo(id);
+  var oi=document.getElementById("mi"),keep=oi?oi.value:"",had=oi&&document.activeElement===oi;
+  var h='<div class="chat-h"><button class="back" id="bk" aria-label="Kembali">←</button>'+av(u.name,id,u.seen)+'<div class="meta"><b>'+esc(u.name)+'</b><span>'+fk(dist(MP,P[id]))+' • '+ago(u.seen)+'</span></div><button class="ghost sm" id="rp">Laporkan</button><button class="ghost sm" id="bl">Blokir</button></div><div class="msgs" id="ms">';
+  if(S.err)h+='<div class="note" role="alert">'+esc(S.err)+'</div>';
+  if(!m.length)h+='<div class="empty">Belum ada pesan. Kirim sapaan pertama!</div>';
+  m.forEach(function(x){h+='<div class="b '+(x.sender===me.id?"me":"th")+'">'+esc(x.body)+'<time>'+jam(x.created)+'</time></div>'});
+  h+='</div><form class="send" id="sf"><input id="mi" placeholder="Tulis pesan…" maxlength="500" autocomplete="off" aria-label="Pesan"><button class="pill">Kirim</button></form>';
+  app.innerHTML=h;
+  var ms=document.getElementById("ms");ms.scrollTop=ms.scrollHeight;
+  var mi=document.getElementById("mi");mi.value=keep;if(had)mi.focus();
+  document.getElementById("bk").onclick=function(){S.open=null;S.err="";render()};
+  document.getElementById("bl").onclick=async function(){if(!confirm("Blokir "+u.name+"? Orang ini tidak bisa lagi mengirim pesan kepada Anda."))return;var r=await sb.from("blocks").insert({blocked:id});if(r.error)return say("Gagal memblokir.");BL[id]=1;S.open=null;render()};
+  document.getElementById("rp").onclick=async function(){if(!confirm("Laporkan "+u.name+" kepada pengelola?"))return;var r=await sb.from("reports").insert({reported:id});say(r.error?"Laporan gagal terkirim.":"Laporan terkirim.")};
+  document.getElementById("sf").onsubmit=async function(e){e.preventDefault();var t=mi.value.trim();if(!t)return;mi.value="";var r=await sb.from("messages").insert({recipient:id,body:t}).select().single();if(r.error){S.err="Pesan tidak bisa dikirim ke orang ini.";return render()}S.err="";addMsg(r.data);var n=document.getElementById("mi");if(n)n.focus()};
+}
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+boot();
+</script>
+</body>
+</html>
